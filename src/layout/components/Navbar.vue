@@ -7,23 +7,25 @@
     <div class="right-menu">
       <el-dropdown class="avatar-container" trigger="click">
         <div class="avatar-wrapper">
-          <img :src="avatar+'?imageView2/1/w/80/h/80'" class="user-avatar">
+          <div class="avatar-placeholder">{{ name.slice(0,1) }}</div>
+          <!-- <img :src="avatar+'?imageView2/1/w/80/h/80'" class="user-avatar"> -->
+          <span class="user-name">{{ name }}</span>
           <i class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown" class="user-dropdown">
           <router-link to="/">
             <el-dropdown-item>
-              Home
+              首页
             </el-dropdown-item>
           </router-link>
           <a target="_blank" href="https://github.com/PanJiaChen/vue-admin-template/">
             <el-dropdown-item>Github</el-dropdown-item>
           </a>
           <a target="_blank" href="https://panjiachen.github.io/vue-element-admin-site/#/">
-            <el-dropdown-item>Docs</el-dropdown-item>
+            <el-dropdown-item>文档</el-dropdown-item>
           </a>
           <el-dropdown-item divided @click.native="logout">
-            <span style="display:block;">Log Out</span>
+            <span style="display:block;">退出</span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -32,7 +34,8 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { mapState} from 'vuex'
+import { mapGetters} from 'vuex'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
 
@@ -41,11 +44,18 @@ export default {
     Breadcrumb,
     Hamburger
   },
+  // data() {
+  //   return {
+  //     username: ''
+  //   }
+  // },
   computed: {
-    ...mapGetters([
-      'sidebar',
-      'avatar'
-    ])
+    ...mapGetters(['sidebar', 'avatar']),
+    ...mapState('user', ['name']) // 从 state 直接映射
+  },
+
+  mounted() {
+    console.log('Vuex state:', this.$store.state)
   },
   methods: {
     toggleSideBar() {
@@ -83,7 +93,27 @@ export default {
   .breadcrumb-container {
     float: left;
   }
-
+.avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2c7dfa, #00d084);
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  margin-right: 6px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.user-name {
+  font-weight: 500;
+  color: #333;
+  vertical-align: middle;
+}
+.right-menu-item {
+  margin-left: 8px;
+}
   .right-menu {
     float: right;
     height: 100%;
