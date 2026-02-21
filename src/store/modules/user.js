@@ -34,8 +34,11 @@ const actions = {
     return new Promise((resolve, reject) => {
       login({ username: username.trim(), password: password }).then(response => {
         const { data } = response
-        commit('SET_TOKEN', data.token)
-        setToken(data.token)
+        const token = data.token
+        const name = data.UserName || username // 这里确保有用户名
+        commit('SET_TOKEN', token)
+        commit('SET_NAME', name)
+        setToken(token) // 保存 token
         resolve()
       }).catch(error => {
         reject(error)

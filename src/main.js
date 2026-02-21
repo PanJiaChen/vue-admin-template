@@ -1,7 +1,6 @@
 import Vue from 'vue'
 
 import 'normalize.css/normalize.css' // A modern alternative to CSS resets
-
 import ElementUI from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
 import locale from 'element-ui/lib/locale/lang/en' // lang i18n
@@ -14,6 +13,11 @@ import router from './router'
 
 import '@/icons' // icon
 import '@/permission' // permission control
+import '@fortawesome/fontawesome-free/css/all.min.css' // 图标
+import $ from 'jquery'
+import 'signalr'
+
+window.$ = $
 
 /**
  * If you don't want to use mock-server
