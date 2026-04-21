@@ -14,6 +14,7 @@
 <script>
 import { Navbar, Sidebar, AppMain } from './components'
 import ResizeMixin from './mixin/ResizeHandler'
+import { setWatermark, removeWatermark } from '@/utils/watermark'
 
 export default {
   name: 'Layout',
@@ -33,6 +34,12 @@ export default {
     fixedHeader() {
       return this.$store.state.settings.fixedHeader
     },
+    showWatermark() {
+      return this.$store.getters.showWatermark
+    },
+    userName() {
+      return this.$store.getters.name
+    },
     classObj() {
       return {
         hideSidebar: !this.sidebar.opened,
@@ -41,6 +48,36 @@ export default {
         mobile: this.device === 'mobile'
       }
     }
+  },
+  watch: {
+    showWatermark: {
+      handler(val) {
+        if (val && this.userName) {
+          setWatermark({ text: this.userName })
+        } else {
+          removeWatermark()
+        }
+      },
+      immediate: true
+    },
+    userName: {
+      handler(val) {
+        if (this.showWatermark && val) {
+          setWatermark({ text: val })
+        } else {
+          removeWatermark()
+        }
+      },
+      immediate: true
+    }
+  },
+  created() {
+    if (this.showWatermark && this.userName) {
+      setWatermark({ text: this.userName })
+    }
+  },
+  beforeDestroy() {
+    removeWatermark()
   },
   methods: {
     handleClickOutside() {
