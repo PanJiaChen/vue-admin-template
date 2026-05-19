@@ -80,5 +80,31 @@ module.exports = [
         data: 'success'
       }
     }
+  },
+  {
+    url: '/vue-admin-template/user/setIntroduction',
+    type: 'post',
+    response: config => {
+      const { introduction } = config.body
+      console.log(introduction, 'configBody');
+
+      const token = config.headers['x-token']
+      if (!token) {
+        return {
+          code: 50014,
+          message: 'Token 已失效或不合法，请重新登录'
+        }
+      }
+      const currentUser = users[token]
+      if (currentUser) {
+        currentUser.introduction = introduction
+        return {
+          code: 20000,
+          data: currentUser,
+
+        }
+      }
+
+    }
   }
 ]

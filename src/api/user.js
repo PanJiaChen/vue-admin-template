@@ -22,3 +22,14 @@ export function logout() {
     method: 'post'
   })
 }
+
+// 修改个性签名
+export const setIntroduction = (inputText) => {
+  return request({
+    url: '/vue-admin-template/user/setIntroduction',
+    method: 'post',
+    data: {
+      introduction: inputText
+    }
+  })
+}

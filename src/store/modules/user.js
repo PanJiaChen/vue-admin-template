@@ -5,8 +5,7 @@ import { resetRouter } from '@/router'
 const getDefaultState = () => {
   return {
     token: getToken(),
-    name: '',
-    avatar: ''
+    userInfo: {}
   }
 }
 
@@ -19,11 +18,9 @@ const mutations = {
   SET_TOKEN: (state, token) => {
     state.token = token
   },
-  SET_NAME: (state, name) => {
-    state.name = name
-  },
-  SET_AVATAR: (state, avatar) => {
-    state.avatar = avatar
+  // 获取个人信息
+  SET_USERINFO: (state, data) => {
+    state.userInfo = data
   }
 }
 
@@ -52,11 +49,8 @@ const actions = {
         if (!data) {
           return reject('Verification failed, please Login again.')
         }
-
-        const { name, avatar } = data
-
-        commit('SET_NAME', name)
-        commit('SET_AVATAR', avatar)
+        console.log(data, 'data');
+        commit('SET_USERINFO', data)
         resolve(data)
       }).catch(error => {
         reject(error)
